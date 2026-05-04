@@ -28,10 +28,10 @@
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                  Telegram Desktop                               │
-│                        ↓                                         │
-│      Local MTProto Proxy (127.0.0.1:1443)                        │
-│                        ↓                                         │
-│  WebSocket (TLS) ↔ Telegram Data Centers                         │
+│                        ↓                                        │
+│      Local MTProto Proxy (127.0.0.1:1443)                       │
+│                        ↓                                        │
+│  WebSocket (TLS) ↔ Telegram Data Centers                        │
 │     (Автоматический обход блокировок)                           │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -112,6 +112,26 @@
 ```bash
 pip install -e .
 tg-ws-proxy-tray-win
+```
+
+#### Вариант 3: Сборка Windows без консольного окна
+
+Если нужна собственная сборка `windows.exe` без видимой консоли, используйте PyInstaller и спецификацию `windows.spec`.
+
+```bash
+# Собираем из виртуального окружения, где установлены зависимости
+.\.venv\Scripts\python.exe -m pip install pyinstaller
+.\.venv\Scripts\python.exe -m PyInstaller windows.spec
+```
+
+В `windows.spec` должно быть указано:
+
+```python
+exe = EXE(
+    ...
+    console=False,
+    ...
+)
 ```
 
 ---
