@@ -12,6 +12,7 @@ venv/
 # PyInstaller
 *.manifest
 *.log
+bin/
 
 # IDE
 .vscode/
